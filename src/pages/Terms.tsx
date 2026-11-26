@@ -1,5 +1,5 @@
 // src/pages/Terms.tsx
-import { FileCheck, Shield, AlertTriangle, ExternalLink, Scale, CheckCircle2 } from "lucide-react";
+import { FileCheck, Shield, ExternalLink, Scale, CheckCircle2 } from "lucide-react";
 import SEO from "../components/common/SEO";
 import { SITE_CONFIG } from "../config/site";
 import { createBreadcrumbSchema } from "../utils/schema";
@@ -31,15 +31,6 @@ export default function Terms() {
         <p className="text-xs sm:text-sm text-secondary-text">
           Effective Date: November 2026 | Last Updated: November 2026
         </p>
-      </div>
-
-      {/* Legal Advisory */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start space-x-3 text-xs sm:text-sm text-amber-200/90 leading-relaxed">
-        <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-semibold text-amber-300 block mb-0.5">Legal Advisory:</span>
-          These Terms and Conditions constitute a legally binding agreement between you and Moviezui. We recommend independent legal counsel review prior to entering formal commercial transactions or distributor partnerships.
-        </div>
       </div>
 
       {/* Terms Body */}
@@ -112,7 +103,7 @@ export default function Terms() {
         <section className="space-y-3">
           <h2 className="text-lg sm:text-xl font-bold font-heading text-white">6. Accuracy and Disclaimers</h2>
           <p>
-            While Moviezui rigorously audits movie metadata and streaming availability, all information is provided on an &quot;as is&quot; and &quot;as available&quot; basis without warranties of any kind, whether express or implied. Users are encouraged to verify streaming availability directly on the respective service provider.
+            While Moviezui periodically reviews movie metadata and streaming availability, all information is provided on an &quot;as is&quot; and &quot;as available&quot; basis without warranties of any kind, whether express or implied. Users are encouraged to verify streaming availability directly on the respective service provider.
           </p>
         </section>
 

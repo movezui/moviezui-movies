@@ -34,8 +34,8 @@ export default function Genres() {
         title={activeGenre ? `${activeGenre} Movies – Discover Top ${activeGenre} Cinema` : "Browse Movies by Genre – Drama, Action, Comedy & More"}
         description={
           activeGenre
-            ? `Discover verified ${activeGenre} movies across languages and industries. Find plot summaries, cast lists, and Where to Watch streaming options.`
-            : "Explore 17+ film genres on Moviezui. Find movies in Drama, Comedy, Action, Thriller, Sci-Fi, Romance, Crime, and regional storytelling traditions."
+            ? `Discover ${activeGenre} movies across languages and industries. Find plot summaries, cast lists, and Where to Watch streaming options.`
+            : `Explore ${genreDetails.length} film genres on Moviezui, including Drama, Comedy, Action, Thriller, Sci-Fi, Biography, Romance, Crime, and regional storytelling traditions.`
         }
         canonicalPath="/genres"
         schema={breadcrumbSchema}

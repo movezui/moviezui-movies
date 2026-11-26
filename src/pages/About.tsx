@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import SEO from "../components/common/SEO";
 import { createOrganizationSchema, createBreadcrumbSchema } from "../utils/schema";
+import { movies } from "../data/movies";
+import { genreDetails } from "../data/genres";
 
 export default function About() {
   const breadcrumbSchema = createBreadcrumbSchema([
@@ -22,6 +24,8 @@ export default function About() {
     { name: "About Us", path: "/about" },
   ]);
   const orgSchema = createOrganizationSchema();
+  const totalMoviesCount = movies.length;
+  const totalGenresCount = genreDetails.length;
 
   return (
     <div className="space-y-16 sm:space-y-20 pb-20">
@@ -142,7 +146,7 @@ export default function About() {
               </div>
               <h3 className="text-lg font-bold text-white font-heading">4. Movie Discovery</h3>
               <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
-                Find movies effortlessly with instant title search, genre exploration across 17+ categories, language filters, and contextual recommendations of similar films you will appreciate.
+                Find movies effortlessly with instant title search, genre exploration across {totalGenresCount} genres, language filters, and contextual recommendations of similar films you will appreciate.
               </p>
             </div>
             <div className="pt-2 text-xs text-sky-400 font-medium flex items-center space-x-1">
@@ -234,7 +238,11 @@ export default function About() {
                 <span>Genuine Streaming Availability</span>
               </h3>
               <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
-                Every streaming link is audited against legitimate digital distributors (Netflix, Amazon Prime Video, JioHotstar, ZEE5, Sony LIV, YouTube Movies, Apple TV, ShemarooMe, Sun NXT, Hoichoi, etc.). We never generate fake URLs or synthetic links.
+                Streaming links are periodically checked against legitimate digital distributors (Netflix, Amazon Prime Video, JioHotstar, ZEE5, Sony LIV, Apple TV, ShemarooMe, Sun NXT, Hoichoi, etc.), with check dates shown alongside listings. Read our{" "}
+                <Link to="/editorial-policy" className="text-primary hover:underline">
+                  Editorial Policy
+                </Link>{" "}
+                for verification details.
               </p>
             </div>
 
@@ -268,7 +276,7 @@ export default function About() {
             Start Exploring World Cinema Today
           </h2>
           <p className="text-sm text-secondary-text max-w-md mx-auto leading-relaxed">
-            Browse our growing catalog of 220+ curated titles, explore genres, and discover where to watch your next favorite film.
+            Browse our growing catalog of {totalMoviesCount} titles, explore genres, and discover where to watch your next favorite film.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link

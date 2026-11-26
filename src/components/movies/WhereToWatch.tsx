@@ -238,12 +238,17 @@ export default function WhereToWatch({ watchOptions, movieTitle }: WhereToWatchP
                     <span className="text-sm sm:text-base font-bold text-white leading-snug block whitespace-normal break-words">
                       {opt.platform}
                     </span>
-                    <div className="flex items-center">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${typeConfig.style}`}
                       >
                         {typeConfig.label}
                       </span>
+                      {(opt.region || opt.lastVerified) && (
+                        <span className="text-[11px] text-secondary-text">
+                          {[opt.region, opt.lastVerified ? `Checked ${opt.lastVerified}` : ""].filter(Boolean).join(" • ")}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>

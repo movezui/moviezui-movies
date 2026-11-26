@@ -1,6 +1,8 @@
 // src/utils/schema.ts
 import { SITE_CONFIG } from "../config/site";
 import type { Movie } from "../types/movie";
+import type { BlogPost } from "../types/blog";
+import { isYoutubeFullMovieVerified } from "./indexing";
 
 /**
  * Creates Schema.org Organization structured data for Moviezui
@@ -13,7 +15,6 @@ export function createOrganizationSchema() {
     url: SITE_CONFIG.siteUrl,
     logo: `${SITE_CONFIG.siteUrl}/logo.jpg`,
     description: SITE_CONFIG.description,
-    sameAs: [],
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE_CONFIG.contact.email,
@@ -95,21 +96,10 @@ export function createMovieSchema(movie: Movie) {
   if (movie.trailerYoutubeId) {
     schema.trailer = {
       "@type": "VideoObject",
-      name: `${movie.title} (${movie.releaseYear}) Official Trailer`,
+      name: `${movie.title} (${movie.releaseYear}) Trailer`,
       embedUrl: `https://www.youtube.com/embed/${movie.trailerYoutubeId}`,
       thumbnailUrl: `https://img.youtube.com/vi/${movie.trailerYoutubeId}/hqdefault.jpg`,
-      description: `Watch the official trailer for ${movie.title} (${movie.releaseYear})`,
-    };
-  }
-
-  // Include aggregateRating ONLY when a genuine, verified IMDb rating is available
-  if (typeof movie.imdbRating === "number" && movie.imdbRating > 0) {
-    schema.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: movie.imdbRating.toFixed(1),
-      bestRating: "10",
-      worstRating: "1",
-      ratingCount: 100, // Minimal indicative valid count for schema compliance
+      description: `Preview trailer for ${movie.title} (${movie.releaseYear})`,
     };
   }
 
@@ -117,10 +107,11 @@ export function createMovieSchema(movie: Movie) {
 }
 
 /**
- * Creates a Google VideoObject only when the real YouTube publication
- * timestamp is available with an explicit timezone.
+ * Creates a Google VideoObject only when the YouTube full-movie listing is verified
+ * and its real publication timestamp is available with an explicit timezone.
  */
 export function createFullMovieVideoSchema(movie: Movie) {
+  if (!isYoutubeFullMovieVerified(movie)) return undefined;
   const fullMovie = movie.youtubeFullMovie;
   if (!fullMovie) return undefined;
 
@@ -138,5 +129,60 @@ export function createFullMovieVideoSchema(movie: Movie) {
     thumbnailUrl: `https://img.youtube.com/vi/${fullMovie.videoId}/hqdefault.jpg`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${fullMovie.videoId}`,
     uploadDate: publishedAt,
+  };
+}
+
+/**
+ * Creates Schema.org Article structured data for Moviezui editorial blog guides.
+ */
+export function createArticleSchema(post: BlogPost) {
+  const imageUrl = post.coverImage.startsWith("http")
+    ? post.coverImage
+    : `${SITE_CONFIG.siteUrl}${post.coverImage.startsWith("/") ? post.coverImage : `/${post.coverImage}`}`;
+
+  const articleUrl = `${SITE_CONFIG.siteUrl}/blog/${post.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.seoTitle || post.title,
+    description: post.seoDescription || post.excerpt,
+    image: [imageUrl],
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    articleSection: post.category,
+    keywords: post.tags.join(", "),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    author: {
+      "@type": "Organization",
+      name: post.author,
+      url: SITE_CONFIG.siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_CONFIG.siteUrl}/logo.jpg`,
+      },
+    },
+  };
+}
+
+/**
+ * Creates Schema.org Blog structured data for the Moviezui editorial listing page.
+ */
+export function createBlogSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Moviezui Editorial Blog",
+    description:
+      "Explore original cinema guides, Gujarati and South Indian watchlists, thriller recommendations, and film history on Moviezui.",
+    url: `${SITE_CONFIG.siteUrl}/blog`,
   };
 }

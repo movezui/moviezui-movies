@@ -4,11 +4,12 @@ import { useSearchParams } from "react-router-dom";
 import { Search, Filter, X, ArrowUpDown, SlidersHorizontal, Film, Globe } from "lucide-react";
 import MovieGrid from "../components/movies/MovieGrid";
 import { movies } from "../data/movies";
-import { genres } from "../data/genres";
 import SEO from "../components/common/SEO";
 import { createBreadcrumbSchema } from "../utils/schema";
+import { isYoutubeFullMovieVerified } from "../utils/indexing";
 
 const YOUTUBE_MOVIES_CATEGORY = "YouTube Movies";
+const hasVerifiedYoutubeMovies = movies.some(isYoutubeFullMovieVerified);
 
 export default function Movies() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -51,6 +52,13 @@ export default function Movies() {
     return langs.sort();
   }, []);
 
+  // Available unique genres from dataset
+  const availableGenres = useMemo(() => {
+    const set = new Set<string>();
+    movies.forEach((m) => m.genres.forEach((g) => set.add(g)));
+    return Array.from(set).sort();
+  }, []);
+
   // Available unique years from dataset
   const availableYears = useMemo(() => {
     const years = Array.from(new Set(movies.map((m) => m.releaseYear)));
@@ -79,7 +87,9 @@ export default function Movies() {
     }
 
     if (selectedGenre === YOUTUBE_MOVIES_CATEGORY) {
-      list = list.filter((m) => Boolean(m.youtubeFullMovie));
+      list = hasVerifiedYoutubeMovies
+        ? list.filter((m) => isYoutubeFullMovieVerified(m))
+        : [];
     } else if (selectedGenre) {
       list = list.filter((m) => m.genres.includes(selectedGenre));
     }
@@ -243,9 +253,11 @@ export default function Movies() {
               onChange={(e) => handleGenreChange(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl bg-backgroundSecondary text-white border border-white/10 text-sm focus:outline-none focus:border-primary appearance-none cursor-pointer"
             >
-              <option value="">All Genres ({genres.length})</option>
-              <option value={YOUTUBE_MOVIES_CATEGORY}>YouTube Movies</option>
-              {genres.map((g) => (
+              <option value="">All Genres ({availableGenres.length})</option>
+              {hasVerifiedYoutubeMovies && (
+                <option value={YOUTUBE_MOVIES_CATEGORY}>YouTube Movies</option>
+              )}
+              {availableGenres.map((g) => (
                 <option key={g} value={g}>
                   {g}
                 </option>

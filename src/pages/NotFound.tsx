@@ -10,6 +10,7 @@ export default function NotFound() {
         title="Page Not Found (404)"
         description="The requested page could not be found on Moviezui. Explore our complete catalog of movies across languages and genres."
         noindex={true}
+        nofollow={true}
       />
       <div className="w-20 h-20 rounded-full bg-card border border-white/10 flex items-center justify-center mx-auto text-primary">
         <Film size={36} />

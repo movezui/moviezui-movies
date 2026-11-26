@@ -1,7 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
-Disallow: /movies?*
+Disallow: /movies?*search=
 
 # Sitemaps
 Sitemap: https://moviezui.in/sitemap.xml

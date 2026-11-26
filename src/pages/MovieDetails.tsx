@@ -24,9 +24,17 @@ import MovieCard from "../components/movies/MovieCard";
 import SectionHeading from "../components/movies/SectionHeading";
 import WhereToWatch from "../components/movies/WhereToWatch";
 import TrailerModal from "../components/movies/TrailerModal";
+import EditorialAnalysisSection from "../components/movies/EditorialAnalysisSection";
+import CriticReviewsSection from "../components/movies/CriticReviewsSection";
+import FurtherReadingSection from "../components/movies/FurtherReadingSection";
+import YouTubeReviewsSection from "../components/movies/YouTubeReviewsSection";
+import RelatedBlogsSection from "../components/blog/RelatedBlogsSection";
 import { movies } from "../data/movies";
+import { getMovieEditorialBySlug } from "../data/movieEditorial";
+import { blogs } from "../data/blogs";
 import SEO from "../components/common/SEO";
 import { createMovieSchema, createBreadcrumbSchema, createFullMovieVideoSchema } from "../utils/schema";
+import { isMovieIndexable, isYoutubeFullMovieVerified } from "../utils/indexing";
 
 export default function MovieDetails() {
   const { slug } = useParams<{ slug: string }>();
@@ -66,6 +74,17 @@ export default function MovieDetails() {
     .filter((m) => m.id !== movie.id && m.genres.some((g) => movie.genres.includes(g)))
     .slice(0, 4);
 
+  const editorial = getMovieEditorialBySlug(movie.slug);
+  const relatedBlogs = blogs
+    .filter(
+      (b) =>
+        b.relatedMovieSlugs.includes(movie.slug) ||
+        b.sections.some((s) => s.movieSlugs?.includes(movie.slug))
+    )
+    .slice(0, 3);
+
+  const hasVerifiedFullMovie = isYoutubeFullMovieVerified(movie);
+  const indexable = isMovieIndexable(movie, editorial);
   const movieSchema = createMovieSchema(movie);
   const fullMovieVideoSchema = createFullMovieVideoSchema(movie);
   const breadcrumbSchema = createBreadcrumbSchema([
@@ -90,6 +109,7 @@ export default function MovieDetails() {
         canonicalPath={`/movie/${movie.slug}`}
         ogImage={movie.poster}
         ogType="video.movie"
+        noindex={!indexable}
         schema={[movieSchema, breadcrumbSchema, ...(fullMovieVideoSchema ? [fullMovieVideoSchema] : [])]}
       />
 
@@ -100,7 +120,7 @@ export default function MovieDetails() {
         trailerYoutubeId={movie.trailerYoutubeId}
         movieTitle={movie.title}
       />
-      {movie.youtubeFullMovie && (
+      {hasVerifiedFullMovie && movie.youtubeFullMovie && (
         <TrailerModal
           isOpen={fullMovieOpen}
           onClose={() => setFullMovieOpen(false)}
@@ -410,12 +430,12 @@ export default function MovieDetails() {
               )}
             </div>
 
-            {/* Movie Highlights / Trivia */}
+            {/* Movie Highlights */}
             {movie.highlights && movie.highlights.length > 0 && (
               <div className="p-4 sm:p-6 rounded-2xl bg-card/60 border border-white/5 space-y-3">
                 <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white font-heading flex items-center space-x-2">
                   <Award size={15} className="text-primary" />
-                  <span>Movie Highlights & Verified Trivia</span>
+                  <span>Movie Highlights</span>
                 </h3>
                 <ul className="space-y-2 text-xs sm:text-sm text-secondary-text">
                   {movie.highlights.map((item, i) => (
@@ -428,7 +448,39 @@ export default function MovieDetails() {
               </div>
             )}
 
-            {movie.youtubeFullMovie && (
+            {/* Moviezui Original Editorial Analysis */}
+            {editorial?.editorialAnalysis && (
+              <EditorialAnalysisSection
+                movieTitle={movie.title}
+                analysis={editorial.editorialAnalysis}
+              />
+            )}
+
+            {/* Published Critic Reviews & Sources */}
+            {editorial?.criticReviews && editorial.criticReviews.length > 0 && (
+              <CriticReviewsSection
+                movieTitle={movie.title}
+                reviews={editorial.criticReviews}
+              />
+            )}
+
+            {/* Further Reading & Cultural Context */}
+            {editorial?.furtherReading && editorial.furtherReading.length > 0 && (
+              <FurtherReadingSection
+                movieTitle={movie.title}
+                items={editorial.furtherReading}
+              />
+            )}
+
+            {/* Verified YouTube Critic & Channel Reviews */}
+            {editorial?.youtubeReviews && editorial.youtubeReviews.length > 0 && (
+              <YouTubeReviewsSection
+                movieTitle={movie.title}
+                reviews={editorial.youtubeReviews}
+              />
+            )}
+
+            {hasVerifiedFullMovie && movie.youtubeFullMovie && (
               <section className="space-y-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-600/10 via-card to-card border border-red-500/25 shadow-lg shadow-black/30">
                 <div className="flex items-center space-x-2">
                   <div className="w-1.5 h-5 bg-red-500 rounded-full" />
@@ -499,7 +551,7 @@ export default function MovieDetails() {
               <div className="flex items-center space-x-2">
                 <div className="w-1.5 h-5 bg-red-500 rounded-full" />
                 <h2 className="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
-                  Official Trailer
+                  Trailer
                 </h2>
               </div>
 
@@ -511,10 +563,10 @@ export default function MovieDetails() {
                     </div>
                     <div>
                       <h3 className="text-white font-bold text-base sm:text-lg font-heading">
-                        Watch Official Preview
+                        Watch Preview Trailer
                       </h3>
                       <p className="text-xs sm:text-sm text-secondary-text">
-                        Official high-definition trailer for {movie.title} ({movie.releaseYear}) on YouTube
+                        Preview trailer for {movie.title} ({movie.releaseYear}) on YouTube
                       </p>
                     </div>
                   </div>
@@ -531,7 +583,7 @@ export default function MovieDetails() {
               ) : (
                 <div className="p-4 sm:p-5 rounded-2xl bg-card/40 border border-white/5 flex items-center space-x-3 text-secondary-text text-xs sm:text-sm">
                   <Film size={18} className="text-secondary-text/60 shrink-0" />
-                  <span>Official preview trailer currently unavailable for this title.</span>
+                  <span>Preview trailer currently unavailable for this title.</span>
                 </div>
               )}
             </div>
@@ -602,6 +654,17 @@ export default function MovieDetails() {
               <MovieCard key={relMovie.id} movie={relMovie} />
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Related Editorial Blog Guides */}
+      {relatedBlogs.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RelatedBlogsSection
+            title="Featured In Editorial Guides"
+            subtitle={`Discover curated Moviezui lists and stories featuring ${movie.title}.`}
+            posts={relatedBlogs}
+          />
         </div>
       )}
     </div>

@@ -55,5 +55,6 @@ export interface Movie {
     rightsEvidenceUrl?: string;
     publishedAt?: string;
     audioLanguage?: string;
+    verificationStatus?: "verified" | "unverified";
   };
 }

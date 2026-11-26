@@ -1,5 +1,5 @@
 // src/pages/PrivacyPolicy.tsx
-import { Shield, Lock, Eye, Link as LinkIcon, FileText, AlertTriangle } from "lucide-react";
+import { Shield, Lock, Eye, Link as LinkIcon, FileText } from "lucide-react";
 import SEO from "../components/common/SEO";
 import { SITE_CONFIG } from "../config/site";
 import { createBreadcrumbSchema } from "../utils/schema";
@@ -31,15 +31,6 @@ export default function PrivacyPolicy() {
         <p className="text-xs sm:text-sm text-secondary-text">
           Effective Date: November 2026 | Last Updated: November 2026
         </p>
-      </div>
-
-      {/* Legal Review Advisory Notice */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start space-x-3 text-xs sm:text-sm text-amber-200/90 leading-relaxed">
-        <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-semibold text-amber-300 block mb-0.5">Note on Legal Customization:</span>
-          This privacy policy accurately reflects the technical data practices of Moviezui as a movie discovery platform. Before entering commercial partnerships or enabling advertising/analytics services, ensure final review by certified legal counsel to reflect your specific corporate entity and jurisdiction.
-        </div>
       </div>
 
       {/* Body Content */}
@@ -78,13 +69,34 @@ export default function PrivacyPolicy() {
         <section className="space-y-3">
           <h2 className="text-lg sm:text-xl font-bold font-heading text-white flex items-center space-x-2">
             <Lock size={18} className="text-primary" />
-            <span>3. Cookies and Analytics Technologies</span>
+            <span>3. Cookies, Analytics, and Advertising Technologies</span>
           </h2>
           <p>
-            Moviezui does not deploy profiling cookies, behavioral marketing trackers, or invasive cross-site fingerprinting mechanisms.
+            Moviezui uses Google Analytics 4 and Google AdSense scripts to understand aggregate site traffic and support advertising services on the website.
           </p>
+          <div className="space-y-2 pl-4 border-l-2 border-white/10">
+            <div>
+              <strong className="text-white font-medium">A. Google Analytics 4:</strong> We use Google Analytics 4 (Measurement ID: <code className="text-primary">G-D7H9E1L425</code>) to collect aggregated information about page views, navigation paths, and general device/browser usage. You can opt out of Google Analytics tracking via the{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                Google Analytics Opt-out Browser Add-on
+              </a>.
+            </div>
+            <div>
+              <strong className="text-white font-medium">B. Google AdSense &amp; Advertising Cookies:</strong> Moviezui loads Google AdSense (<code className="text-primary">ca-pub-7497186131150889</code>). Google and third-party vendors may use cookies to serve ads based on a visitor&apos;s prior visits to Moviezui or other websites. You can manage personalized advertising preferences through{" "}
+              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                Google Ad Settings
+              </a>{" "}
+              and review Google&apos;s{" "}
+              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                Advertising Privacy &amp; Terms
+              </a>.
+            </div>
+          </div>
           <p>
-            <strong className="text-white font-medium">Analytics Status:</strong> At this current release, third-party analytics (such as Google Analytics 4) and advertising tracking cookies are not active on Moviezui. If third-party privacy-preserving analytics or telemetry are configured in a future update, this policy and our Cookie Policy will be updated accordingly with explicit opt-out controls.
+            For additional details on browser storage and cookie controls, please review our{" "}
+            <a href="/cookie-policy" className="text-primary hover:underline">
+              Cookie Policy
+            </a>.
           </p>
         </section>
 

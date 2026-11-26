@@ -2,12 +2,17 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Search, Menu, X, Film } from "lucide-react";
+import { movies } from "../../data/movies";
+import { isYoutubeFullMovieVerified } from "../../utils/indexing";
+
+const hasVerifiedYoutubeMovies = movies.some(isYoutubeFullMovieVerified);
 
 const navLinks = [
   { name: "Home", to: "/" },
   { name: "All Movies", to: "/movies" },
-  { name: "YouTube Movies", to: "/movies?genre=YouTube%20Movies" },
+  ...(hasVerifiedYoutubeMovies ? [{ name: "YouTube Movies", to: "/movies?genre=YouTube%20Movies" }] : []),
   { name: "Genres", to: "/genres" },
+  { name: "Blog", to: "/blog" },
   { name: "About", to: "/about" },
 ];
 

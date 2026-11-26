@@ -4,7 +4,9 @@ import { Sparkles, Film, ArrowRight, Award, Compass } from "lucide-react";
 import FeaturedMovie from "../components/movies/FeaturedMovie";
 import MovieCard from "../components/movies/MovieCard";
 import SectionHeading from "../components/movies/SectionHeading";
+import BlogCard from "../components/blog/BlogCard";
 import { movies } from "../data/movies";
+import { blogs } from "../data/blogs";
 import { genreDetails } from "../data/genres";
 import SEO from "../components/common/SEO";
 import { createOrganizationSchema, createWebSiteSchema } from "../utils/schema";
@@ -12,6 +14,12 @@ import { createOrganizationSchema, createWebSiteSchema } from "../utils/schema";
 export default function Home() {
   const orgSchema = createOrganizationSchema();
   const webSiteSchema = createWebSiteSchema();
+  // Curate editorial guides slice (prioritize featured posts)
+  const featuredGuides = [
+    ...blogs.filter((b) => b.featured),
+    ...blogs.filter((b) => !b.featured),
+  ].slice(0, 3);
+
   // Curate movie slices
   const featured = movies.filter((m) => m.featured).slice(0, 4);
 
@@ -33,11 +41,17 @@ export default function Home() {
   // Top highlight movie for hero feature card
   const heroHighlight = movies.find((m) => m.slug === "interstellar") || movies.find((m) => m.slug === "dangal") || movies[0];
 
+  // Dynamic catalog statistics
+  const totalMoviesCount = movies.length;
+  const totalLanguagesCount = new Set(movies.map((m) => m.language)).size;
+  const totalGenresCount = genreDetails.length;
+  const topRatedScore = Math.max(...movies.map((m) => m.imdbRating ?? 0)).toFixed(1);
+
   return (
     <div className="space-y-16 pb-12">
       <SEO
         title="Discover Movies From Around The World"
-        description="Explore 228+ movies across Hindi, English, Gujarati, Tamil, Telugu, Malayalam, Kannada, Punjabi, Bengali, Marathi and world cinema with verified Where to Watch streaming options."
+        description={`Explore ${totalMoviesCount} movies across ${totalLanguagesCount} languages and world cinema industries with verified Where to Watch streaming options.`}
         canonicalPath="/"
         schema={[orgSchema, webSiteSchema]}
       />
@@ -110,20 +124,20 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-card/60 border border-white/5 shadow-md">
           <div className="text-center p-3">
-            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">200+</div>
-            <div className="text-xs text-secondary-text mt-1">Curated Masterpieces</div>
+            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">{totalMoviesCount}</div>
+            <div className="text-xs text-secondary-text mt-1">Catalogued Films</div>
           </div>
           <div className="text-center p-3 border-l border-white/5">
-            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">10+</div>
+            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">{totalGenresCount}</div>
             <div className="text-xs text-secondary-text mt-1">Film Genres</div>
           </div>
           <div className="text-center p-3 border-l border-white/5">
-            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">9.0</div>
-            <div className="text-xs text-secondary-text mt-1">Top Rated IMDb Score</div>
+            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">{topRatedScore}</div>
+            <div className="text-xs text-secondary-text mt-1">Top IMDb Reference Score</div>
           </div>
           <div className="text-center p-3 border-l border-white/5">
-            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">15+</div>
-            <div className="text-xs text-secondary-text mt-1">Languages & Industries</div>
+            <div className="text-2xl md:text-3xl font-extrabold text-primary font-heading">{totalLanguagesCount}</div>
+            <div className="text-xs text-secondary-text mt-1">Languages Covered</div>
           </div>
         </div>
       </section>
@@ -169,7 +183,7 @@ export default function Home() {
           />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
-            {genreDetails.map((genre) => {
+            {genreDetails.slice(0, 15).map((genre) => {
               const count = movies.filter((m) => m.genres.includes(genre.name)).length;
               return (
                 <Link
@@ -208,6 +222,23 @@ export default function Home() {
           {recentlyAdded.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
+        </div>
+      </section>
+
+      {/* Latest Editorial Guides & Lists Section */}
+      <section className="bg-backgroundSecondary/40 py-12 border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Editorial Guides & Watchlists"
+            subtitle="Original discovery guides across Gujarati cinema, Indian thrillers, South Indian classics, and hidden gems."
+            actionText="Explore blog"
+            actionTo="/blog"
+          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredGuides.map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </div>
         </div>
       </section>
     </div>

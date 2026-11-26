@@ -9,6 +9,7 @@ export interface SEOProps {
   ogImage?: string;
   ogType?: "website" | "video.movie" | "article";
   noindex?: boolean;
+  nofollow?: boolean;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -23,6 +24,7 @@ export default function SEO({
   ogImage,
   ogType = "website",
   noindex = false,
+  nofollow = false,
   schema,
 }: SEOProps) {
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function SEO({
 
     const fullDescription = description || SITE_CONFIG.seo.defaultDescription;
     const cleanPath = canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`;
-    const canonicalUrl = `${SITE_CONFIG.siteUrl}${cleanPath === "/" ? "" : cleanPath}`;
+    const canonicalUrl = `${SITE_CONFIG.siteUrl}${cleanPath}`;
     const image = ogImage
       ? ogImage.startsWith("http")
         ? ogImage
@@ -54,7 +56,12 @@ export default function SEO({
 
     // 2. Standard Meta Tags
     setMetaTag("name", "description", fullDescription);
-    setMetaTag("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    const robotsValue = noindex
+      ? nofollow
+        ? "noindex, nofollow"
+        : "noindex, follow"
+      : "index, follow, max-image-preview:large";
+    setMetaTag("name", "robots", robotsValue);
 
     // 3. Canonical Link
     let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -98,7 +105,7 @@ export default function SEO({
     return () => {
       // Cleanup on unmount if needed
     };
-  }, [title, description, canonicalPath, ogImage, ogType, noindex, schema]);
+  }, [title, description, canonicalPath, ogImage, ogType, noindex, nofollow, schema]);
 
   return null;
 }

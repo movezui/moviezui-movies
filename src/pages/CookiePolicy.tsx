@@ -13,8 +13,8 @@ export default function CookiePolicy() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       <SEO
-        title="Cookie Policy – How Moviezui Uses Browser Technologies"
-        description="Learn about the technical cookies and local browser storage used by Moviezui. We prioritize user privacy with zero advertising trackers."
+        title="Cookie Policy – How Moviezui Uses Cookies & Analytics"
+        description="Learn how Moviezui uses essential browser storage, Google Analytics 4, and Google AdSense cookies, and how to manage your preferences."
         canonicalPath="/cookie-policy"
         schema={breadcrumbSchema}
       />
@@ -48,10 +48,10 @@ export default function CookiePolicy() {
         <section className="space-y-3">
           <h2 className="text-lg sm:text-xl font-bold font-heading text-white flex items-center space-x-2">
             <Shield size={18} className="text-primary" />
-            <span>2. Our Privacy-First Stance</span>
+            <span>2. How We Use Cookies and Similar Technologies</span>
           </h2>
           <p>
-            Moviezui is built with a privacy-first engineering philosophy. We do not use cookies to profile your behavior, sell personal data, or serve targeted commercial advertisements.
+            Moviezui does not require user accounts or sell personal data. We use strictly necessary browser functionality together with Google Analytics 4 and Google AdSense technologies as described below.
           </p>
         </section>
 
@@ -65,21 +65,35 @@ export default function CookiePolicy() {
             <div className="p-5 rounded-2xl bg-card border border-white/5 space-y-2">
               <h3 className="font-semibold text-white text-sm sm:text-base">A. Strictly Essential Technical Storage</h3>
               <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
-                We may use browser local storage or session storage strictly to remember interface states (such as active search queries, genre filters, or responsive drawer states during your session). These do not track you across other websites and do not transmit personal identifiers.
+                We may use browser storage or URL query state to support site navigation and filtering (such as active search queries, genre filters, or responsive drawer states during your session).
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-card border border-white/5 space-y-2">
-              <h3 className="font-semibold text-white text-sm sm:text-base">B. Analytics & Measurement Cookies</h3>
+              <h3 className="font-semibold text-white text-sm sm:text-base">B. Analytics &amp; Measurement Cookies (Google Analytics 4)</h3>
               <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
-                <strong className="text-white">Currently Disabled:</strong> Moviezui does not currently employ third-party behavioral analytics (such as Google Analytics 4) or commercial marketing cookies. If non-invasive analytics are introduced in the future to understand catalog popularity, this policy will be promptly updated with granular consent mechanisms.
+                Moviezui runs Google Analytics 4 (<code className="text-primary">G-D7H9E1L425</code>), which uses cookies and technical identifiers to measure aggregate traffic, popular pages, and site performance. You can opt out using the{" "}
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  Google Analytics Opt-out Browser Add-on
+                </a>{" "}
+                or your browser&apos;s cookie settings.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-card border border-white/5 space-y-2">
-              <h3 className="font-semibold text-white text-sm sm:text-base">C. Third-Party Destination Cookies</h3>
+              <h3 className="font-semibold text-white text-sm sm:text-base">C. Advertising Cookies (Google AdSense)</h3>
               <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
-                When you click external &quot;Where to Watch&quot; links (such as Netflix, Prime Video, JioHotstar, ZEE5, YouTube, Apple TV, etc.), those destination platforms may set cookies on your browser according to their respective cookie policies. Moviezui does not set or control these third-party cookies.
+                Moviezui integrates Google AdSense (<code className="text-primary">ca-pub-7497186131150889</code>). When advertising is served, Google and third-party vendors may use cookies to display ads based on prior visits to this or other websites. You may manage or opt out of personalized ads via{" "}
+                <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  Google Ad Settings
+                </a>.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-card border border-white/5 space-y-2">
+              <h3 className="font-semibold text-white text-sm sm:text-base">D. Third-Party Destination Cookies</h3>
+              <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
+                When you click external &quot;Where to Watch&quot; links (such as Netflix, Prime Video, JioHotstar, ZEE5, YouTube, Apple TV, etc.) or load embedded YouTube trailers, those destination platforms may set cookies on your browser according to their respective policies.
               </p>
             </div>
           </div>

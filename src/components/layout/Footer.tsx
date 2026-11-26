@@ -1,6 +1,7 @@
 // src/components/layout/Footer.tsx
 import { Link } from "react-router-dom";
 import { Film, Heart, ExternalLink } from "lucide-react";
+import { movies } from "../../data/movies";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -54,8 +55,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/blog" className="hover:text-primary transition flex items-center space-x-1.5">
+                  <span>Editorial Blog</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="hover:text-primary transition flex items-center space-x-1.5">
                   <span>About Moviezui</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/editorial-policy" className="hover:text-primary transition flex items-center space-x-1.5">
+                  <span>Editorial Policy</span>
                 </Link>
               </li>
               <li>
@@ -157,7 +168,7 @@ export default function Footer() {
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-secondary-text">
-              <span>228+ Curated Titles</span>
+              <span>{movies.length} Catalogued Titles</span>
               <span className="text-primary font-medium">Global Cinema</span>
             </div>
           </div>

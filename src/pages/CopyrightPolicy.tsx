@@ -1,5 +1,5 @@
 // src/pages/CopyrightPolicy.tsx
-import { ShieldCheck, FileWarning, Mail, CheckCircle2, AlertTriangle, Scale } from "lucide-react";
+import { ShieldCheck, FileWarning, Mail, CheckCircle2, Scale } from "lucide-react";
 import SEO from "../components/common/SEO";
 import { SITE_CONFIG } from "../config/site";
 import { createBreadcrumbSchema } from "../utils/schema";
@@ -31,15 +31,6 @@ export default function CopyrightPolicy() {
         <p className="text-xs sm:text-sm text-secondary-text">
           Effective Date: November 2026 | Last Updated: November 2026
         </p>
-      </div>
-
-      {/* Advisory Note */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start space-x-3 text-xs sm:text-sm text-amber-200/90 leading-relaxed">
-        <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-semibold text-amber-300 block mb-0.5">Policy Scope:</span>
-          Moviezui respects the intellectual property rights of filmmakers, studios, artists, and distributors worldwide. This policy outlines our procedure for reporting alleged copyright infringement and submitting content removal or correction requests in good faith.
-        </div>
       </div>
 
       {/* Policy Sections */}
