@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { hasMojibake } from "../scripts/validate_encoding.mjs";
 
 const require = createRequire(import.meta.url);
 const { loadTsModule, isMovieIndexable } = require(
@@ -70,9 +71,8 @@ const templatedRecords = movies
   )
   .map((m) => m.slug);
 
-const mojibakeRe = /â€|Ã[\x80-\xBF]|Â[^\s]|à¤|àª|à®|à°|à´|à²|à¨|à¦|à¥/;
 const mojibakeRecords = movies
-  .filter((m) => mojibakeRe.test(JSON.stringify(m)))
+  .filter((m) => hasMojibake(JSON.stringify(m)))
   .map((m) => m.slug);
 
 const definedGenres = new Set(genreDetails.map((g) => g.name));

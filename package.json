@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && node scripts/generate_sitemap.cjs && vite build && node scripts/prerender.cjs",
+    "build": "tsc -b && node scripts/generate_sitemap.cjs && vite build && node scripts/prerender.cjs && node scripts/validate_encoding.mjs",
     "lint": "oxlint",
+    "validate:encoding": "node scripts/validate_encoding.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

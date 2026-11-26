@@ -60,8 +60,8 @@ export const movies: Movie[] = [
       "Harfanmaula Films"
     ],
     "ageRating": "U",
-    "budget": "â‚¹5 Crore",
-    "boxOffice": "â‚¹16 Crore",
+    "budget": "₹5 Crore",
+    "boxOffice": "₹16 Crore",
     "awards": [
       "66th National Film Award for Best Feature Film",
       "Special Jury Award for Actresses"
@@ -134,8 +134,8 @@ export const movies: Movie[] = [
       "Belvedere Films"
     ],
     "ageRating": "UA",
-    "budget": "â‚¹2 Crore",
-    "boxOffice": "â‚¹18 Crore",
+    "budget": "₹2 Crore",
+    "boxOffice": "₹18 Crore",
     "worthWatching": "The undisputed watershed comedy that revitalized modern Gujarati urban cinema and launched the careers of its entire ensemble cast.",
     "highlights": [
       "Widely credited with initiating the modern urban revival of the Gujarati film industry in 2015.",
@@ -235,8 +235,8 @@ export const movies: Movie[] = [
       "CineMan Productions"
     ],
     "ageRating": "U",
-    "budget": "â‚¹2.25 Crore",
-    "boxOffice": "â‚¹8.5 Crore",
+    "budget": "₹2.25 Crore",
+    "boxOffice": "₹8.5 Crore",
     "worthWatching": "A warm, witty, and masterfully paced buddy comedy-drama with extraordinary emotional heart, directed by Abhishek Jain.",
     "highlights": [
       "Screened at the prestigious New York Indian Film Festival in 2015 to critical acclaim.",
@@ -1107,15 +1107,15 @@ export const movies: Movie[] = [
       "Vinod Chopra Films"
     ],
     "ageRating": "UA",
-    "budget": "â‚¹55 Crore",
-    "boxOffice": "â‚¹460 Crore",
+    "budget": "₹55 Crore",
+    "boxOffice": "₹460 Crore",
     "awards": [
       "Three National Film Awards including Best Popular Film",
       "Six Filmfare Awards"
     ],
     "worthWatching": "A cultural touchstone of modern global cinema that blends riotous comedy with an urgent, deeply moving social critique of educational dogma.",
     "highlights": [
-      "The first Indian film to gross over â‚¹200 crore net domestically and a colossal cultural phenomenon across East Asia, particularly China and Japan.",
+      "The first Indian film to gross over ₹200 crore net domestically and a colossal cultural phenomenon across East Asia, particularly China and Japan.",
       "Loosely adapted from Chetan Bhagat's bestselling novel 'Five Point Someone'.",
       "Features the iconic climactic sequence shot at Pangong Lake in Ladakh, which became an international tourist destination."
     ],
@@ -1209,8 +1209,8 @@ export const movies: Movie[] = [
       "UTV Motion Pictures"
     ],
     "ageRating": "U",
-    "budget": "â‚¹70 Crore",
-    "boxOffice": "â‚¹2,024 Crore",
+    "budget": "₹70 Crore",
+    "boxOffice": "₹2,024 Crore",
     "awards": [
       "64th National Film Award for Best Supporting Actress (Zaira Wasim)",
       "Four Filmfare Awards including Best Film and Best Director"
@@ -2150,8 +2150,8 @@ export const movies: Movie[] = [
       "Zee Studios"
     ],
     "ageRating": "U",
-    "budget": "â‚¹20 Crore",
-    "boxOffice": "â‚¹69 Crore",
+    "budget": "₹20 Crore",
+    "boxOffice": "₹69 Crore",
     "awards": [
       "Five Filmfare Awards including Best Film, Best Director, and Best Actor (Critics)"
     ],
@@ -2578,7 +2578,7 @@ export const movies: Movie[] = [
     "highlights": [
       "The famous hotel hallway fight sequence was filmed using a massive, custom-built 100-foot rotating centrifuge set.",
       "Won four Academy Awards including Best Cinematography, Best Sound Editing, Best Sound Mixing, and Best Visual Effects.",
-      "Hans Zimmer's score famously manipulated and slowed down Ã‰dith Piaf's 'Non, je ne regrette rien' as the thematic brass motif."
+      "Hans Zimmer's score famously manipulated and slowed down Édith Piaf's 'Non, je ne regrette rien' as the thematic brass motif."
     ],
     "faq": [
       {
@@ -4415,8 +4415,8 @@ export const movies: Movie[] = [
       "DVV Entertainment"
     ],
     "ageRating": "UA",
-    "budget": "â‚¹550 Crore",
-    "boxOffice": "â‚¹1,387 Crore",
+    "budget": "₹550 Crore",
+    "boxOffice": "₹1,387 Crore",
     "awards": [
       "Academy Award for Best Original Song ('Naatu Naatu')",
       "Golden Globe for Best Original Song",
